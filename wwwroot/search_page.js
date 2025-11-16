@@ -133,7 +133,11 @@ function get_search_parameters() {
     const inputs = f.querySelectorAll("input");
     const res = {};
     for (const input of inputs) {
-        res[input.name] = input.value;
+        if (input.type == "checkbox") {
+            res[input.name] = input.checked? "1": "0";
+        } else {
+            res[input.name] = input.value;
+        }
     }
     return res;
 }
@@ -146,10 +150,14 @@ function fill_search_parameters() {
     const u = new URL(window.location.href);
     const sp = u.searchParams;
     const inputs = document.querySelectorAll("input");
-    for (const node of inputs) {
-        const v = sp.get(node.name);
-        if (v) {
-            node.value = v;
+    for (const input of inputs) {
+        const v = sp.get(input.name);
+        if (input.type == "checkbox") {
+            input.checked = (v == "1");
+        } else {
+            if (v) {
+                input.value = v;
+            }
         }
     }
 }
@@ -217,7 +225,6 @@ async function call_backend(service, args) {
         body: JSON.stringify(args)
     });
     const content = await rawResponse.json();
-    console.log("xxx",content);
     return content; //JSON.parse(content);
 }
 

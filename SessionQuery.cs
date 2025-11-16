@@ -17,6 +17,12 @@ namespace Monitor
         {
           filter += " and login_name like " + Q(ln);
         }
+        var oa = Convert.ToString(parameters["only_active"]);
+        if (!String.IsNullOrEmpty(oa) && oa =="1")
+        {
+          filter += " and status <> 'sleeping' ";
+        }
+
         return Util.QueryTable(c, "SELECT session_id, login_name,login_time,status " +
                 "FROM  sys.dm_exec_sessions " + 
                 filter +

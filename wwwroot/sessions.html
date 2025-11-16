@@ -1,5 +1,4 @@
-﻿<html>
-<header>
+﻿<header>
     <script type="importmap">
         {
             "imports": {
@@ -8,24 +7,25 @@
         }
     </script>
     <script type="module">
-      import * as sp from "search_page";
-      function init() {
-          console.log("init start");
+        import * as sp from "search_page";
+        function init() {
+            console.log("init start");
 
-          console.log("compo", sp.getPathComponents());
-          const vx = sp.getPathComponents().at(-2);
-          if (vx == "dev") {
-              sp.setBackground("#bfb");
-          } else {
-              sp.setBackground("#fbb"); 
-          }
-          sp.init_search_page({service: "sessions-query",
-              columns: ["session_id", "login_name", "login_time", "status"],
-                               curry: {}
-                              });
-          console.log("init done");
-      }
-      addEventListener("load", (event) => {init();});
+            console.log("compo", sp.getPathComponents());
+            const vx = sp.getPathComponents().at(-2);
+            if (vx == "dev") {
+                sp.setBackground("#bfb");
+            } else {
+                sp.setBackground("#fbb");
+            }
+            sp.init_search_page({
+                service: "sessions-query",
+                columns: ["session_id", "login_name", "login_time", "status"],
+                curry: {}
+            });
+            console.log("init done");
+        }
+        addEventListener("load", (event) => { init(); });
     </script>
     <style>
         html {
@@ -41,11 +41,13 @@
         }
     </style>
 </header>
+<html>
 <body>
     <div id="head">
         <h2>Search</h2>
         <form id="form">
-            <label> Login Name<input name="login_name" /></label>
+            <label>Login Name<input name="login_name" /></label>
+            <label>Only Active  <input type="checkbox" name="only_active"/></label>
             <button type="submit">Search</button>
         </form>
     </div>
