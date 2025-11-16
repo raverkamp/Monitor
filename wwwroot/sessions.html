@@ -1,0 +1,55 @@
+﻿<html>
+<header>
+    <script type="importmap">
+        {
+            "imports": {
+                "search_page": "./search_page.js"
+            }
+        }
+    </script>
+    <script type="module">
+      import * as sp from "search_page";
+      function init() {
+          console.log("init start");
+
+          console.log("compo", sp.getPathComponents());
+          const vx = sp.getPathComponents().at(-2);
+          if (vx == "dev") {
+              sp.setBackground("#bfb");
+          } else {
+              sp.setBackground("#fbb"); 
+          }
+          sp.init_search_page({service: "sessions-query",
+              columns: ["session_id", "login_name", "login_time", "status"],
+                               curry: {}
+                              });
+          console.log("init done");
+      }
+      addEventListener("load", (event) => {init();});
+    </script>
+    <style>
+        html {
+            font-family: sans-serif;
+        }
+
+        body {
+            background: #fbb;
+        }
+
+        input {
+            font-family: monospace;
+        }
+    </style>
+</header>
+<body>
+    <div id="head">
+        <h2>Search</h2>
+        <form id="form">
+            <label> Login Name<input name="login_name" /></label>
+            <button type="submit">Search</button>
+        </form>
+    </div>
+    <div id="tablediv">
+    </div>
+</body>
+</html>
